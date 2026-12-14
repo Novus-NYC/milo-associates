@@ -8,9 +8,13 @@ export default function Visit() {
       <section className="split butter">
         <div>
           <h1>{pages.visit[0]}</h1>
-          <p>{c.transit}</p>
+          <ol className="steps list-decimal">
+            {c.steps.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
           <a className="underline" href={c.directions}>
-            {c.guide} ↗
+            {c.guide} <span aria-hidden="true">↗</span>
           </a>
         </div>
         <div>
@@ -18,15 +22,19 @@ export default function Visit() {
           <p>
             {c.location}
             <br />
-            {c.address}
+            <strong className="address">{c.address}</strong>
             <br />
-            {c.listed} · {c.hours}
+            <strong className="address">{c.hours}</strong>
+            <br />({c.listed})
           </p>
           <Action href={maps}>{c.map}</Action>
         </div>
       </section>
       <section className="split">
-        <Photo id="event" priority />
+        <div className="truck-pair">
+          <Photo id="event" priority />
+          <Photo id="banana" priority />
+        </div>
         <div>
           <h2>{c.truck}</h2>
           <p>{c.follow}</p>

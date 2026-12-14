@@ -8,22 +8,26 @@
   --pink: #ffaf99;
   --butter: #ffdb7a;
   --pad: max(6vw, (100vw - 1440px)/2);
-  scroll-padding-top: 110px;
+  --head: 76px;
+  --space: clamp(48px, 6vw, 104px);
+  --gap: clamp(16px, 2vw, 32px);
+  scroll-padding-top: var(--head);
 }
 body {
   background: var(--milk);
   color: var(--ink);
   font:
-    18px/1.5 "DM Sans Variable",
+    18px/1.5 var(--body),
     sans-serif;
 }
+/* Navigation */
 header {
   padding: 8px var(--pad);
   background: var(--milk);
   border-bottom: 2px solid;
 }
 .brand img {
-  width: 92px;
+  width: 58px;
   mix-blend-mode: multiply;
 }
 nav {
@@ -74,9 +78,10 @@ dialog::backdrop {
   background: var(--ink);
   text-decoration: none;
 }
+/* Layout and home */
 section,
 footer {
-  padding: 6vw var(--pad);
+  padding: var(--space) var(--pad);
 }
 .hero,
 .split,
@@ -89,6 +94,7 @@ footer {
 }
 .hero,
 .sky,
+/* Menu */
 .banner {
   background: var(--sky);
 }
@@ -116,7 +122,7 @@ h2,
 h3,
 strong,
 dt {
-  font-family: "Fraunces Variable", serif;
+  font-family: var(--display), serif;
   font-weight: 780;
   letter-spacing: -0.055em;
   line-height: 0.94;
@@ -142,8 +148,6 @@ p {
   font-size: clamp(18px, 1.45vw, 24px);
 }
 b {
-  text-transform: uppercase;
-  letter-spacing: 0.13em;
   font-size: 14px;
 }
 .samples {
@@ -166,8 +170,9 @@ b {
   margin-bottom: 20px;
 }
 i {
-  font: normal 0.6em "DM Sans Variable";
+  font: normal 0.6em var(--body);
 }
+/* Photography */
 .photo {
   width: 100%;
   aspect-ratio: 1.2;
@@ -178,36 +183,28 @@ i {
   box-shadow: 9px 9px var(--butter);
   filter: saturate(1.18) sepia(0.1);
 }
-small {
-  display: block;
-  font-size: 14px;
-  max-width: 42ch;
-  margin: 14px 0;
-}
+
+/* Footer */
 footer {
   grid-template-columns: 2fr 1fr 1fr;
   background: var(--ink);
   color: var(--milk);
   align-items: start;
 }
-footer p {
-  margin-bottom: 0;
-}
+
 .banner {
   text-align: center;
 }
 .banner h1 {
   font-size: 11vw;
 }
-.banner b {
-  display: block;
-}
+
 .list {
   align-items: start;
 }
 .list > div:first-child {
   position: sticky;
-  top: 130px;
+  top: calc(var(--head) + 100px);
 }
 dl > div {
   border-top: 2px solid;
@@ -238,23 +235,9 @@ h2 {
   .btn:hover {
     transform: translateY(-3px);
   }
-  @supports (animation-timeline: view()) {
-    main section + section > * {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 25%;
-    }
-  }
-  @keyframes rise {
-    from {
-      transform: translateY(18px);
-    }
-  }
 }
+/* Compact layouts */
 @media (max-width: 960px) {
-  header > nav a:not(:nth-child(2)) {
-    display: none;
-  }
   .toggle {
     display: flex;
   }
@@ -262,7 +245,7 @@ h2 {
     font-size: 16px;
   }
   .brand img {
-    width: 68px;
+    width: 40px;
   }
   header .btn {
     font-size: 14px;
@@ -281,7 +264,7 @@ h2 {
 @media (max-width: 760px) {
   section,
   footer {
-    padding-block: 50px;
+    padding-block: var(--space);
   }
   .hero,
   .split,
@@ -384,7 +367,7 @@ body:has(dialog[open]) {
 }
 .review b {
   font-size: 14px;
-  text-transform: uppercase;
+
   letter-spacing: 0.08em;
 }
 .review li + li {
@@ -427,4 +410,394 @@ dl > div {
   .brand img {
     width: 54px;
   }
+}
+
+/* Keyboard and dialog controls */
+a,
+button {
+  min-width: 44px;
+}
+.toggle,
+dialog button {
+  gap: 6px;
+}
+.toggle svg {
+  width: 20px;
+  margin: 0;
+  transform: none;
+}
+:is(a, button):focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px #fff;
+}
+main:focus {
+  outline: none;
+}
+footer {
+  padding-block: clamp(32px, 3vw, 54px);
+  gap: 3vw;
+}
+p,
+li,
+dd {
+  max-width: 68ch;
+}
+.review b {
+  font-size: 14px;
+}
+/* Counter sign and site navigation */
+header {
+  height: var(--head);
+}
+.brand {
+  font:
+    800 26px/1 var(--display),
+    serif;
+  letter-spacing: -0.05em;
+  gap: 8px;
+}
+header nav a,
+footer a {
+  gap: 0.35em;
+}
+header .btn {
+  gap: 6px;
+}
+@media (max-width: 1100px) {
+  header > nav {
+    gap: 1.5vw;
+  }
+  .brand {
+    font-size: 21px;
+  }
+}
+@media (max-width: 960px) {
+  :root {
+    --head: 68px;
+  }
+  header > nav.flex {
+    display: none;
+  }
+  header {
+    padding-inline: 4vw;
+  }
+  .brand {
+    font-size: 18px;
+    max-width: 125px;
+    gap: 4px;
+  }
+  header .btn {
+    font-size: 14px;
+    gap: 2px;
+  }
+  .toggle {
+    font-size: 15px;
+    gap: 3px;
+  }
+}
+@media (max-width: 360px) {
+  .brand img {
+    width: 30px;
+  }
+  .brand {
+    max-width: 101px;
+    font-size: 15px;
+  }
+  header {
+    padding-inline: 2vw;
+  }
+}
+/* Menu navigation */
+:root:has(.categories) {
+  scroll-padding-top: calc(var(--head) + 66px);
+}
+.banner {
+  padding-block: var(--space) var(--gap);
+}
+.banner p,
+.banner a {
+  margin: 0 auto;
+}
+.banner a {
+  text-decoration: underline;
+  font-size: 17px;
+}
+.banner p:last-child {
+  margin-top: var(--gap);
+  font-size: 17px;
+}
+.categories {
+  position: sticky;
+  top: var(--head);
+  z-index: 10;
+  display: flex;
+  justify-content: safe center;
+  gap: 6px;
+  background: var(--milk);
+  padding: 10px 12px;
+  overflow-x: auto;
+  border-bottom: 2px solid;
+  scrollbar-width: none;
+}
+.categories a {
+  min-width: max-content;
+  border-radius: 30px;
+  padding: 0 18px;
+  font-size: 17px;
+}
+.categories [aria-current] {
+  background: var(--ink);
+  color: var(--milk);
+  text-decoration: none;
+}
+.mark {
+  width: clamp(50px, 5vw, 76px);
+  transform: rotate(-9deg);
+  margin-bottom: 16px;
+}
+.addon {
+  font-size: 16px;
+  border-left: 3px solid;
+  padding-left: 10px;
+  font-weight: 650;
+}
+.list b {
+  font-size: 19px;
+}
+.price {
+  font-size: clamp(18px, 1.6vw, 25px);
+}
+.pink {
+  background: var(--pink);
+}
+.h3 {
+  font-family: var(--display), serif;
+  font-weight: 750;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+@media (max-width: 760px) {
+  .list,
+  .split:has(.mark) {
+    gap: 16px;
+  }
+  .mark {
+    float: right;
+    margin: 0 2vw;
+  }
+  .categories a {
+    padding-inline: 14px;
+  }
+  .banner h1 {
+    font-size: 16vw;
+  }
+  .list h2,
+  .split:has(.mark) h2 {
+    margin-bottom: 12px;
+  }
+  .split:has(.mark) p {
+    margin: 0 0 18px;
+  }
+}
+/* The two brands and the way to the counter */
+.photo {
+  max-width: 624px;
+  justify-self: center;
+}
+.about {
+  gap: 3vw;
+}
+.about .photo {
+  aspect-ratio: 1/1;
+}
+.partners {
+  background: linear-gradient(105deg, var(--milk) 45%, var(--pink) 45%);
+}
+.partners img {
+  width: 220px;
+  mix-blend-mode: multiply;
+  margin: auto;
+}
+.steps {
+  padding-left: 1.5em;
+  margin-block: var(--gap);
+}
+.steps li {
+  padding: 12px 0 12px 8px;
+  border-top: 1px solid;
+}
+.steps li::marker {
+  font-weight: 800;
+}
+.address {
+  font-size: clamp(24px, 2.4vw, 38px);
+  line-height: 1.2;
+  display: inline-block;
+  margin-block: 10px;
+}
+.btn + .btn {
+  margin: 10px;
+}
+@media (max-width: 760px) {
+  .partners {
+    background: linear-gradient(175deg, var(--milk) 50%, var(--pink) 50%);
+    text-align: center;
+    gap: 90px;
+  }
+  .about .photo {
+    order: 1;
+    margin-top: 24px;
+  }
+  .btn + .btn {
+    margin-left: 0;
+  }
+  .samples a {
+    font-size: 17px;
+  }
+}
+/* One arrival, only on the homepage */
+.truck.window {
+  width: 90%;
+  justify-self: end;
+  border: 3px solid;
+  border-radius: 20px;
+  box-shadow: 9px 10px var(--butter);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home .van {
+    animation: arrival 1.05s ease-out;
+  }
+  .home .wheel {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: roll 0.85s ease-out;
+  }
+  .home .plane {
+    offset-path: path("M219 76Q338-6 457 74T639 82");
+    offset-anchor: 0 0;
+    transform: none;
+    offset-distance: 100%;
+    animation: fly 1.12s ease-out;
+  }
+  @keyframes arrival {
+    0% {
+      transform: translateX(-300px);
+    }
+    78% {
+      transform: translateX(3px);
+    }
+    88% {
+      transform: translateY(-5px);
+    }
+    100% {
+      transform: none;
+    }
+  }
+  @keyframes roll {
+    from {
+      transform: rotate(-320deg);
+    }
+  }
+  @keyframes fly {
+    from {
+      offset-distance: 0%;
+    }
+  }
+}
+/* Keep the illustration clear of the headline at intermediate widths. */
+@media (min-width: 761px) and (max-width: 1150px) {
+  .truck.home {
+    width: 102%;
+    margin-left: 1%;
+  }
+  .hero p {
+    max-width: 95%;
+  }
+}
+@media (max-width: 760px) {
+  .about h1 {
+    font-size: 13vw;
+  }
+  footer {
+    grid-template-columns: 1fr 1.45fr;
+  }
+  footer > div:first-child {
+    grid-column: 1/-1;
+  }
+  footer p {
+    margin: 12px 0 0;
+  }
+  footer a {
+    font-size: 16px;
+  }
+  footer > div:first-child a:last-child {
+    display: none;
+  }
+}
+.addon,
+.address,
+dt,
+.h3 {
+  text-wrap: balance;
+}
+.inline span,
+.banner a span,
+.list a span {
+  margin-left: 6px;
+}
+
+/* Owner and food photography */
+.founder {
+  background: var(--butter);
+}
+.founder blockquote {
+  font: 700 clamp(28px, 3vw, 46px)/1.15 var(--display);
+  letter-spacing: -0.035em;
+}
+.photo.lorenzo {
+  max-width: min(360px, 82%);
+  aspect-ratio: 1;
+  box-shadow: 9px 9px var(--pink);
+}
+.favorite blockquote {
+  max-width: 39ch;
+  margin-bottom: 12px;
+}
+.favorite p {
+  font: 750 clamp(38px, 4vw, 64px)/1 var(--display);
+  letter-spacing: -0.045em;
+}
+.photo.strawberry {
+  max-width: 500px;
+  transform: rotate(3deg);
+  box-shadow: 9px 9px var(--pink);
+}
+.truck-pair {
+  position: relative;
+  max-width: 560px;
+  padding: 0 10% 18% 0;
+}
+.truck-pair .photo:last-child {
+  position: absolute;
+  width: 52%;
+  bottom: 0;
+  right: 0;
+  transform: rotate(5deg);
+  border-radius: 50%;
+  aspect-ratio: 1;
+  box-shadow: 5px 5px var(--pink);
+}
+.selection {
+  margin-bottom: 32px;
+}
+.selection li {
+  border-top: 1px solid;
+  padding-block: 12px;
+  font-weight: 650;
+}
+.contact a[href^="tel"] {
+  margin-top: 10px;
+  text-decoration: underline;
+  gap: 6px;
 }

@@ -23,7 +23,7 @@ export default function Home() {
           <p>{c.intro}</p>
           <Action href="/menu">{c.menu}</Action>
           <Link className="inline" href="/visit">
-            {c.visit} →
+            {c.visit} <span aria-hidden="true">→</span>
           </Link>
         </div>
         <Truck />
@@ -32,7 +32,7 @@ export default function Home() {
         {menus.map(({ title, rows }) => (
           <Link key={title} href={"/menu#" + title}>
             <h2>
-              {title} <i>↗</i>
+              {title} <i aria-hidden="true">↗</i>
             </h2>
             {rows
               .slice(0, 3)
@@ -42,14 +42,26 @@ export default function Home() {
         ))}
       </section>
       <section className="split">
-        <Photo id="side" />
+        <Photo id="street" />
         <div>
           <h2>{c.party}</h2>
           <p>{c.events}</p>
           <Action href="/contact">{c.book}</Action>
         </div>
       </section>
-      <Review notes={[c.hello]} />
+      <section className="split butter favorite">
+        <div>
+          <h2 className="h3">{c.favorite}</h2>
+          <p>{c.favoriteName}</p>
+          <blockquote>“{c.hello}”</blockquote>
+          <Link className="underline" href="/about">
+            {c.owner}
+            <span aria-hidden="true"> →</span>
+          </Link>
+        </div>
+        <Photo id="strawberry" />
+      </section>
+      <Review notes={[c.logo]} />
     </>
   );
 }

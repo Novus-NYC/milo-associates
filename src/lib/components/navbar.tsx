@@ -1,11 +1,12 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { brand, nav, routes } from "../content";
+import { brand, nav, routes, newTab } from "../content";
 export default function Navbar() {
   const dialog = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
   const path = usePathname();
   const links = routes.map(([href, label]) => (
     <Link
@@ -20,7 +21,16 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-20 flex items-center justify-between">
       <Link className="brand" href="/">
-        <Image src="/logo.png" width={264} height={218} alt={brand} priority />
+        <Image
+          src="/apple-icon.png"
+          width={180}
+          height={180}
+          sizes="58px"
+          alt=""
+          unoptimized
+          priority
+        />
+        {brand}
       </Link>
       <nav className="flex items-center">{links}</nav>
       <a
@@ -29,17 +39,37 @@ export default function Navbar() {
         target="_blank"
         rel="noopener noreferrer"
       >
-        {nav.cta} ↗
+        {nav.cta} <span aria-hidden="true">↗</span>
+        <span className="sr-only">{newTab}</span>
       </a>
       <button
         className="toggle"
+        aria-expanded={open}
+        aria-controls="mobile-nav"
         aria-haspopup="dialog"
-        onClick={() => dialog.current?.showModal()}
+        onClick={() => {
+          setOpen(true);
+          dialog.current?.showModal();
+        }}
       >
-        {nav.open} ☰
+        {nav.open}
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20">
+          <path
+            stroke="currentColor"
+            strokeWidth="2"
+            d="M2 4h16M2 10h16M2 16h16"
+          />
+        </svg>
       </button>
-      <dialog ref={dialog} aria-label={brand}>
-        <button onClick={() => dialog.current?.close()}>{nav.close} ×</button>
+      <dialog
+        ref={dialog}
+        id="mobile-nav"
+        onClose={() => setOpen(false)}
+        aria-label={brand}
+      >
+        <button onClick={() => dialog.current?.close()}>
+          {nav.close} <span aria-hidden="true">×</span>
+        </button>
         <nav>{links}</nav>
       </dialog>
     </header>
