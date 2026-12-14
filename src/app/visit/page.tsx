@@ -14,7 +14,7 @@ export default function Visit() {
           </a>
         </div>
         <div>
-          <h3>{c.hotel}</h3>
+          <h2 className="h3">{c.hotel}</h2>
           <p>
             {c.location}
             <br />
@@ -26,7 +26,7 @@ export default function Visit() {
         </div>
       </section>
       <section className="split">
-        <Photo id="event" />
+        <Photo id="event" priority />
         <div>
           <h2>{c.truck}</h2>
           <p>{c.follow}</p>

@@ -6,7 +6,13 @@ export function meta(key: keyof typeof pages) {
     title = label + " | " + brand;
   return { title, description, openGraph: { title, description } };
 }
-export function Photo({ id }: { id: keyof typeof c.photos }) {
+export function Photo({
+  id,
+  priority = false,
+}: {
+  id: keyof typeof c.photos;
+  priority?: boolean;
+}) {
   const [file, width, height, alt] = c.photos[id];
   return (
     <Image
@@ -16,6 +22,7 @@ export function Photo({ id }: { id: keyof typeof c.photos }) {
       src={"/photos/" + file}
       sizes="(max-width: 760px) 88vw, 42vw"
       alt={alt}
+      priority={priority}
     />
   );
 }

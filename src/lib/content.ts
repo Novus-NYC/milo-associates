@@ -46,7 +46,7 @@ export const c = {
   menu: "View menu",
   visit: "Visit us",
   party: "We Do Parties!",
-  book: "Book the truck",
+  book: "Ask about parties",
   events:
     "Street fairs, parties and corporate events in Queens and beyond. Send us your date and location on Instagram.",
   handle: "@crepes_your_way",

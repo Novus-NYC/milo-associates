@@ -132,6 +132,7 @@ h2 {
   font-size: clamp(54px, 6.6vw, 110px);
 }
 h3,
+.h3,
 strong {
   font-size: clamp(32px, 3.3vw, 60px);
 }

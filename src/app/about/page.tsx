@@ -13,7 +13,7 @@ export default function About() {
 
           <Action href="/menu">{c.menu}</Action>
         </div>
-        <Photo id="street" />
+        <Photo id="street" priority />
       </section>
       <section className="text-center">
         <h2>{c.build}</h2>
