@@ -1,21 +1,28 @@
-import Link from "next/link"
-
+import Link from "next/link";
+import { brand, c, ig, novus, routes } from "../content";
 export default function Footer() {
   return (
-    <footer className="border-t mt-16">
-      <div className="max-w-6xl mx-auto px-6 py-8 text-sm text-gray-500 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-col gap-1">
-          <div>© {new Date().getFullYear()} Business Name</div>
-          <Link
-            href="https://www.novusnyc.org/"
-            target="_blank"
-            rel="noreferrer"
-            className="text-[#F6B78D] hover:text-[#F6B78D] hover:underline"
-          >
-            Made by Novus
+    <footer>
+      <div>
+        <strong>{brand}</strong>
+        <p>{c.hotel}</p>
+        <a href={c.hall}>{c.hours} ↗</a>
+        <Link href="/visit">{c.visit} →</Link>
+      </div>
+      <div>
+        {routes.map(([url, name]) => (
+          <Link key={url} href={url}>
+            {name}
           </Link>
-        </div>
+        ))}
+      </div>
+      <div>
+        <a href={ig}>{c.handle} ↗</a>
+        <Link href="/contact">{c.book} →</Link>
+        <a href={novus[0]} target="_blank" rel="noopener noreferrer">
+          {novus[1]}
+        </a>
       </div>
     </footer>
-  )
+  );
 }

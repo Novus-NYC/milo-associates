@@ -1,21 +1,47 @@
-"use client"
-
-import Link from "next/link"
-
+"use client";
+import Link from "next/link";
+import Image from "next/image";
+import { useRef } from "react";
+import { usePathname } from "next/navigation";
+import { brand, nav, routes } from "../content";
 export default function Navbar() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const path = usePathname();
+  const links = routes.map(([href, label]) => (
+    <Link
+      key={href}
+      href={href}
+      aria-current={path === href ? "page" : undefined}
+      onClick={() => dialog.current?.close()}
+    >
+      {label}
+    </Link>
+  ));
   return (
-    <nav className="w-full border-b bg-white">
-      <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-        <div className="text-xl font-semibold">
-          <Link href="/">Business Name</Link>
-        </div>
-
-        <div className="flex gap-6 text-sm">
-          <Link href="/">Home</Link>
-          <Link href="/pages/about">About</Link>
-          <Link href="/pages/contact">Contact</Link>
-        </div>
-      </div>
-    </nav>
-  )
+    <header className="sticky top-0 z-20 flex items-center justify-between">
+      <Link className="brand" href="/">
+        <Image src="/logo.png" width={264} height={218} alt={brand} priority />
+      </Link>
+      <nav className="flex items-center">{links}</nav>
+      <a
+        className="btn"
+        href={nav.href}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {nav.cta} ↗
+      </a>
+      <button
+        className="toggle"
+        aria-haspopup="dialog"
+        onClick={() => dialog.current?.showModal()}
+      >
+        {nav.open} ☰
+      </button>
+      <dialog ref={dialog} aria-label={brand}>
+        <button onClick={() => dialog.current?.close()}>{nav.close} ×</button>
+        <nav>{links}</nav>
+      </dialog>
+    </header>
+  );
 }
